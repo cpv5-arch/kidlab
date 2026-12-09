@@ -59,6 +59,13 @@
   .help-scroll::-webkit-scrollbar-thumb { border: 2px solid #edf4fc; border-radius: 10px; background: #8ab5de; }
   .help-card h3 { margin: 16px 0 4px; color: #5338a9; font-size: clamp(19px, 4vw, 23px); }
   .help-card p { margin: 4px 0 10px; font-size: clamp(16px, 3.8vw, 19px); line-height: 1.4; }
+  .qr-card { width: min(100%, 460px); align-items: center; padding: 28px; text-align: center; }
+  .qr-card h2 { margin: 0 40px 6px; color: #183b84; font-size: clamp(24px,5vw,34px); }
+  .qr-card p { color: #4a4770; }
+  .game-qr { display: block; width: min(68vw,280px); height: auto; margin: 12px auto; padding: 10px; border: 2px solid #e1def5; border-radius: 18px; background: #fff; image-rendering: pixelated; }
+  .qr-link { max-width: 100%; color: #1458a0; font-size: 15px; overflow-wrap: anywhere; }
+  .qr-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+  .qr-status { min-height: 24px; margin: 8px 0 0; color: #26723b; font-size: 15px; }
   .help-close { position: absolute; top: 12px; right: 12px; width: 42px; height: 42px; border: 2px solid #2879ce; border-radius: 50%; background: #eef7ff; color: #1458a0; font-size: 26px; font-weight: 700; cursor: pointer; }
   .view { position: relative; width: 100%; flex: 1 0 auto; min-height: min-content; display: flex; flex-direction: column; align-items: center; padding-bottom: calc(var(--g) + max(12px, env(safe-area-inset-bottom))); animation: viewin .35s ease both; }
   @keyframes viewin { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -126,6 +133,8 @@
   .menu-btn .label { font-weight: 700; font-size: clamp(20px, 4.6vw, 38px); line-height: 1.02; letter-spacing: .02em; text-transform: uppercase; text-shadow: 0 3px 0 rgba(0,0,0,.22); }
   .menu-btn .chev { width: clamp(16px, 3.4vw, 28px); height: auto; filter: drop-shadow(0 2px 0 rgba(0,0,0,.2)); }
   .home-join { position: relative; z-index: 3; margin: 14px auto 24px; font-size: clamp(17px, 4vw, 24px); background: linear-gradient(180deg, #2ec8e8, #087fb8); box-shadow: 0 0 0 3px #075b8d, 0 5px 0 3px #075b8d; }
+  .home-actions { position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin: 14px auto 24px; }
+  .home-actions .pill { margin: 0; padding: .5em 1em; font-size: clamp(15px,3.4vw,20px); }
 
   /* ================= Comuns das telas ================= */
   .stitch {
@@ -557,6 +566,17 @@
         </div>
       </section>
     </div>
+    <div id="share-overlay" class="help-overlay" role="presentation" hidden>
+      <section class="help-card qr-card" role="dialog" aria-modal="true" aria-labelledby="share-title">
+        <button class="help-close" id="share-close" type="button" aria-label="Fechar compartilhamento">×</button>
+        <h2 id="share-title">Abra o KidLab pelo QR Code</h2>
+        <p>Aponte a câmera do celular para o código.</p>
+        <img class="game-qr" alt="QR Code para abrir o KidLab no endereço público do GitHub Pages" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYAQMAAAC9QHvPAAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAByklEQVRoge2ZPZKDMAyFlUlByRE4CkeDo3EUjkCZgtm36M8k2Q0mW6TZp4LRyJ+bN5YlCxHaZ6yH2+bNFgAmabFeIr7+d2bShQtkwNxaxG2LqDVkzjAdVFVT/GbwvgsLmXcY1flm2vbqkPkDI9ItjWb4KGUXmZNMnsypW+TqF+Xy6k4g8yvjUWea9bI7bmTqzIM1+JJgnpfIvGZM51DVdd5Ci8IY+7hFyVQYvTM1Asz3ssKL+H6vkjlgts8Vew+p8orn+5SbyBwyWrLlaiczekiLiJjy0RGROWRK7ZbI7pLmumsRMicYuGORxtIcP/KdTIWZLd+39lvcgdZuLeKy60zmiFHztgdZskX88tQhz41MnenzZNp7UMvNmIOy+3wnc8jMoXYseb577Y6GnEyFmfSswudjpf/Rau6vbCFzgulglRrmeOvY2ukdSr6TqTFZssuMMa4A2OiMTJUpNuxwjBYHgMwZJkX13wTWCPVzW+a0D8KTecHoUj4Drf/Rp7TrnA6ZGtPF34Ecz9pcIvN9n4+ROcHkyUzHJhVYybzDxHwM8Me12bPOZH5lIt+H7H9G8Rfi/aybzCETglqljv4n/0GXPpzMIUP7hH0DDzCAhW79w9wAAAAASUVORK5CYII=" />
+        <a class="qr-link" id="share-link" href="https://cpv5-arch.github.io/kidlab/" target="_blank" rel="noopener">https://cpv5-arch.github.io/kidlab/</a>
+        <div class="qr-actions"><button class="pill" id="share-copy" type="button">Copiar link</button></div>
+        <p class="qr-status" id="share-status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
 
     <!-- ============ HOME ============ -->
     <section class="view" id="v-home" aria-label="Menu principal">
@@ -597,7 +617,7 @@
           <svg class="chev" viewBox="0 0 24 34" aria-hidden="true"><path d="M5 4 L19 17 L5 30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </nav>
-      <button class="pill home-join" id="home-join" type="button">🔑 Entrar em sala com PIN</button>
+      <div class="home-actions"><button class="pill home-join" id="home-join" type="button">🔑 Entrar em sala com PIN</button><button class="pill" id="home-share" type="button" aria-haspopup="dialog">▦ Compartilhar jogo</button></div>
     </section>
 
     <!-- ============ NOVA SALA ============ -->
@@ -2018,7 +2038,18 @@
   helpOpen.addEventListener('click',function(){helpOverlay.hidden=false;$('#help-close').focus();});
   $('#help-close').addEventListener('click',closeHelp);
   helpOverlay.addEventListener('click',function(e){if(e.target===helpOverlay)closeHelp();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!helpOverlay.hidden)closeHelp();});
+  var shareOverlay=$('#share-overlay'),shareOpen=$('#home-share');
+  function closeShare(){shareOverlay.hidden=true;shareOpen.focus();}
+  shareOpen.addEventListener('click',function(){shareOverlay.hidden=false;$('#share-close').focus();});
+  $('#share-close').addEventListener('click',closeShare);
+  shareOverlay.addEventListener('click',function(e){if(e.target===shareOverlay)closeShare();});
+  $('#share-copy').addEventListener('click',function(){
+    var url=$('#share-link').href,status=$('#share-status');
+    function copied(){status.textContent='Link copiado!';}
+    function fallback(){var input=document.createElement('textarea');input.value=url;input.style.position='fixed';input.style.opacity='0';document.body.appendChild(input);input.select();try{if(document.execCommand('copy'))copied();else status.textContent='Copie o endereço mostrado acima.';}catch(err){status.textContent='Copie o endereço mostrado acima.';}input.remove();}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(copied).catch(fallback);else fallback();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!shareOverlay.hidden)closeShare();else if(!helpOverlay.hidden)closeHelp();}});
 })();
 </script>
 </body>
